@@ -1097,9 +1097,13 @@ button, input{ font-family: inherit; }
   .panel{ padding: 16px; }
   .stage{ padding: 14px 14px 18px; }
   .presets{ grid-template-columns: 1fr 1fr; }
-  .preview{ border-radius: 14px; }
+  .preview{ border-radius: 14px; min-width: 0; }
+  .pv-links{ display: none; }
+  .pv-head{ flex-direction: column; align-items: stretch; }
+  .pv-head-actions{ justify-content: flex-end; }
   .pv-metrics{ grid-template-columns: 1fr; }
   .pv-columns{ grid-template-columns: 1fr; }
+  .pv-toast{ position: static; margin: 0 16px 16px; max-width: none; }
 }
 
 @media (prefers-reduced-motion: reduce){
