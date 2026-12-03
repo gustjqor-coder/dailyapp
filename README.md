@@ -8,6 +8,7 @@
 | Day | 날짜 | 앱 | 한 줄 소개 |
 | --- | --- | --- | --- |
 | 01 | 2026-12-03 | **[Swatch & Contrast Lab](apps/2026-12-03-swatch-contrast-lab/)** | 팔레트 4색을 편집하면 WCAG 2.1 명도대비와 실제 UI 프리뷰가 실시간으로 따라오는 디자인 스튜디오 |
+| 02 | 2026-12-04 | **[Tactile Focus Studio](apps/2026-12-04-tactile-focus-studio/)** | 브라운 타이머처럼 다이얼을 돌리고 버튼을 누르는 집중 타이머 — SVG 다이얼, Web Audio 틱·차임, 오늘의 할 일과 세션 기록 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -23,6 +24,22 @@
 ```bash
 git clone https://github.com/gustjqor-coder/dailyapp.git
 cd dailyapp/apps/2026-12-03-swatch-contrast-lab
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 02 · Tactile Focus Studio
+
+[![Tactile Focus Studio](apps/2026-12-04-tactile-focus-studio/preview.png)](apps/2026-12-04-tactile-focus-studio/)
+
+- 60눈금 SVG 다이얼 — 남은 시간 `mm:ss`, 진행률 링과 노브, `READY / RUNNING / PAUSED / DONE` 배지
+- 프리셋 4종(10 가벼운 공부 · 25 포모도로 · 50 딥워크 · 5 휴식) + `±1분` 커스텀 조절(1–90분)
+- Web Audio로 합성한 초침 틱과 완료 차임 — 오디오 파일 없이 켜고 끄기
+- 오늘의 할 일 5칸(추가·체크·삭제)과 완료 세션 수·누적 집중 시간 자동 기록, 2단계 초기화
+- `Space` 시작·일시정지, `R` 리셋, `1–4` 프리셋 단축키
+- 라이트/다크 테마와 모든 상태를 `localStorage`에 보존, 390px 모바일까지 대응
+
+```bash
+cd dailyapp/apps/2026-12-04-tactile-focus-studio
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
