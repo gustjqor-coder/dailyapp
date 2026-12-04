@@ -9,6 +9,7 @@
 | --- | --- | --- | --- |
 | 01 | 2026-12-03 | **[Swatch & Contrast Lab](apps/2026-12-03-swatch-contrast-lab/)** | 팔레트 4색을 편집하면 WCAG 2.1 명도대비와 실제 UI 프리뷰가 실시간으로 따라오는 디자인 스튜디오 |
 | 02 | 2026-12-04 | **[Tactile Focus Studio](apps/2026-12-04-tactile-focus-studio/)** | 브라운 타이머처럼 다이얼을 돌리고 버튼을 누르는 집중 타이머 — SVG 다이얼, Web Audio 틱·차임, 오늘의 할 일과 세션 기록 |
+| 03 | 2026-12-05 | **[Motion & Spring Lab](apps/2026-12-05-motion-spring-lab/)** | 베지어 핸들을 끌거나 스프링 강성·감쇠·질량을 돌려 UI 모션을 만들고, 컴포넌트 4종에 적용해 CSS·키프레임·Tailwind로 복사하는 모션 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -40,6 +41,22 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-04-tactile-focus-studio
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 03 · Motion & Spring Lab
+
+[![Motion & Spring Lab](apps/2026-12-05-motion-spring-lab/preview.png)](apps/2026-12-05-motion-spring-lab/)
+
+- **Cubic-Bezier 모드** — SVG 그래프에서 P1 · P2 핸들을 직접 드래그(또는 방향키)해 커브를 조절, 시간·지연 슬라이더
+- **Spring Physics 모드** — Stiffness · Damping · Mass로 감쇠 응답 곡선 실시간 생성, 감쇠비 ζ · 오버슈트 % · 정착 시간 자동 계산
+- 스프링 해석해를 40스톱 `linear(...)`로 샘플링해 원클릭 CSS 내보내기 (Keyframes · Tailwind 탭 포함)
+- 컴포넌트 4종 라이브 벤치 — Card Lift, Sheet Pop, Pill Tab Indicator, Tactile Button Press와 `linear` 고스트 비교
+- 재생 · 루프 · 스크럽 타임라인, 32스톱 Easing map, 큐레이션 프리셋 6종
+- 다크/라이트 테마와 모드별 강조색, 1600px 3열부터 390px 모바일까지 대응
+
+```bash
+cd dailyapp/apps/2026-12-05-motion-spring-lab
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
