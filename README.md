@@ -10,6 +10,7 @@
 | 01 | 2026-12-03 | **[Swatch & Contrast Lab](apps/2026-12-03-swatch-contrast-lab/)** | 팔레트 4색을 편집하면 WCAG 2.1 명도대비와 실제 UI 프리뷰가 실시간으로 따라오는 디자인 스튜디오 |
 | 02 | 2026-12-04 | **[Tactile Focus Studio](apps/2026-12-04-tactile-focus-studio/)** | 브라운 타이머처럼 다이얼을 돌리고 버튼을 누르는 집중 타이머 — SVG 다이얼, Web Audio 틱·차임, 오늘의 할 일과 세션 기록 |
 | 03 | 2026-12-05 | **[Motion & Spring Lab](apps/2026-12-05-motion-spring-lab/)** | 베지어 핸들을 끌거나 스프링 강성·감쇠·질량을 돌려 UI 모션을 만들고, 컴포넌트 4종에 적용해 CSS·키프레임·Tailwind로 복사하는 모션 스튜디오 |
+| 04 | 2026-12-06 | **[IPO & Yield Desk](apps/2026-12-06-ipo-yield-desk/)** | 공모주 증거금·배정 주수를 계산하고 상장일 −40%~+300% 시나리오의 순손익·손익분기·수익률을 표와 차트로 보는 청약 시뮬레이터 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -57,6 +58,23 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-05-motion-spring-lab
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 04 · IPO & Yield Desk
+
+[![IPO & Yield Desk](apps/2026-12-06-ipo-yield-desk/preview.png)](apps/2026-12-06-ipo-yield-desk/)
+
+- **가용 현금 역산** — 1,000만 원을 넣으면 증거금률 기준 최대 청약 수량(1,210주)과 잔액을 즉시 계산, 수량 직접 입력과 양방향 전환
+- **상장일 시나리오** — −40%(하한가)부터 +300%(따따블)까지 10개 구간의 상장가·주당 차익·순손익·투입 대비·배정 대금 대비 수익률 표
+- **손익 구조** — 순손익 곡선과 손익분기선, 현재 시나리오 마커, −40~+300% 슬라이더·차트·표가 서로 연동
+- **포지션 요약** — 증거금·수수료·이자·투입 현금·배정 대금·환불 예정, 손익분기 상승률과 배정주수
+- **저장 & 비교** — 종목 8건 저장, 2~3건 체크해 같은 시나리오로 비교, 종목별 메모 (모두 `localStorage`)
+- 프리셋 4종(스팩 2,000 · 중형 16,500 · 대형 45,000 · 내 자금 1천만), 증거금률 30/50/100, 비례 배정 내림/사사오입, 신용·마통 이자 반영
+- 다크/라이트 테마, 숫자 tabular-nums, 1600px 3열부터 390px 모바일 카드형까지 대응
+
+```bash
+cd dailyapp/apps/2026-12-06-ipo-yield-desk
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
