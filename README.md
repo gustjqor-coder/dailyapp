@@ -11,6 +11,7 @@
 | 02 | 2026-12-04 | **[Tactile Focus Studio](apps/2026-12-04-tactile-focus-studio/)** | 브라운 타이머처럼 다이얼을 돌리고 버튼을 누르는 집중 타이머 — SVG 다이얼, Web Audio 틱·차임, 오늘의 할 일과 세션 기록 |
 | 03 | 2026-12-05 | **[Motion & Spring Lab](apps/2026-12-05-motion-spring-lab/)** | 베지어 핸들을 끌거나 스프링 강성·감쇠·질량을 돌려 UI 모션을 만들고, 컴포넌트 4종에 적용해 CSS·키프레임·Tailwind로 복사하는 모션 스튜디오 |
 | 04 | 2026-12-06 | **[IPO & Yield Desk](apps/2026-12-06-ipo-yield-desk/)** | 공모주 증거금·배정 주수를 계산하고 상장일 −40%~+300% 시나리오의 순손익·손익분기·수익률을 표와 차트로 보는 청약 시뮬레이터 |
+| 05 | 2026-12-07 | **[Type Scale & Fluid Grid Studio](apps/2026-12-07-type-scale-grid/)** | 모듈러 타입 스케일을 clamp() 유동 스케일로 만들고, 12컬럼 그리드 위 세 가지 지면으로 확인해 CSS·Tailwind v4로 내보내는 타이포 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -75,6 +76,23 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-06-ipo-yield-desk
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 05 · Type Scale & Fluid Grid Studio
+
+[![Type Scale & Fluid Grid Studio](apps/2026-12-07-type-scale-grid/preview.png)](apps/2026-12-07-type-scale-grid/)
+
+- **모듈러 스케일 → 유동 스케일** — 기준 크기 17px, 비율 5종(1.200 · 1.250 · 1.333 · 1.414 · 1.618) + 커스텀, 유동 증가 12%, 뷰포트 390–1440px을 `clamp(min, calc + vw, max)`으로 계산
+- **9단계 자동 산출** — xs → 5xl의 최소·최대 px, 상대 크기 막대, 광학 행간·자간(큰 활자는 좁게)까지 한 표에서
+- **프리뷰 3모드** — Editorial(세리프 헤드라인 2단 지면) · Product UI(대시보드) · Article(단행 장문). 컨테이너 쿼리로 프레임 폭에 실제로 반응
+- **1440 / 768 / 390 뷰포트**와 **컬럼 그리드 · 베이스라인 리듬 오버레이** — 좁은 프레임에서는 12 → 8 → 4컬럼으로 자동 축소
+- **내보내기 3종** — CSS Custom Properties + 유틸리티, Tailwind v4 `@theme`, JSON 스펙을 원클릭 복사
+- **프리셋 저장·비교** — 최대 12개 저장(localStorage), 2~3개를 골라 5xl 크기로 나란히 비교
+- 스위스 에디토리얼 라이트/다크, 1px 헤어라인, `G` `B` `1–3` `T` `M` 단축키, 1600px 3열부터 390px 모바일까지 대응
+
+```bash
+cd dailyapp/apps/2026-12-07-type-scale-grid
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
