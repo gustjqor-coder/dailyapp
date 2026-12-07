@@ -155,8 +155,8 @@ color  = mix(tint, #93A6C9, 0.22 * amb * t)        // 주변광은 살짝 푸르
 검증은 Playwright(Chromium)로 로컬 HTTP 서버를 띄워 진행했습니다.
 
 ```bash
-LD_LIBRARY_PATH=/workspace/.tmp/sysroot/usr/lib/x86_64-linux-gnu \
-TMPDIR=/workspace/.tmp python3 qa.py
+# 로컬 서버를 띄운 뒤, Playwright(Chromium)로 아래 항목을 확인합니다.
+python3 -m http.server 8000
 ```
 
 체크 항목: 1600×1028 / 1024×900 / 390×844 가로 오버플로 0, 콘솔·페이지 에러 0, 외부 요청 0, 다이얼 드래그·키보드, 레이어 토글·편집·추가·삭제·Re-sync, 컴포넌트 5종, Light/Dark 서피스, 스튜디오 테마, 프리셋 적용·저장·불러오기·삭제, 클립보드 복사, 코드 드로어 탭, `localStorage` 복원.
