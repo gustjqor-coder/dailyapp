@@ -12,6 +12,7 @@
 | 03 | 2026-12-05 | **[Motion & Spring Lab](apps/2026-12-05-motion-spring-lab/)** | 베지어 핸들을 끌거나 스프링 강성·감쇠·질량을 돌려 UI 모션을 만들고, 컴포넌트 4종에 적용해 CSS·키프레임·Tailwind로 복사하는 모션 스튜디오 |
 | 04 | 2026-12-06 | **[IPO & Yield Desk](apps/2026-12-06-ipo-yield-desk/)** | 공모주 증거금·배정 주수를 계산하고 상장일 −40%~+300% 시나리오의 순손익·손익분기·수익률을 표와 차트로 보는 청약 시뮬레이터 |
 | 05 | 2026-12-07 | **[Type Scale & Fluid Grid Studio](apps/2026-12-07-type-scale-grid/)** | 모듈러 타입 스케일을 clamp() 유동 스케일로 만들고, 12컬럼 그리드 위 세 가지 지면으로 확인해 CSS·Tailwind v4로 내보내는 타이포 스튜디오 |
+| 06 | 2026-12-08 | **[Shadow & Elevation Studio](apps/2026-12-08-shadow-elevation-lab/)** | 광원 다이얼에서 최대 6단 box-shadow 스택을 만들고 카드·툴바·모달·버튼·인풋 위에서 확인해 CSS·Tailwind·디자인 토큰으로 내보내는 그림자 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -93,6 +94,23 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-07-type-scale-grid
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 06 · Shadow & Elevation Studio
+
+[![Shadow & Elevation Studio](apps/2026-12-08-shadow-elevation-lab/preview.png)](apps/2026-12-08-shadow-elevation-lab/)
+
+- **광원 다이얼** — 각도 0–360°를 드래그·방향키로 돌리고, Elevation(0–100dp) · Softness · Ambient/Key 비율을 조절하면 그림자 방향과 확산이 실시간으로 따라옵니다
+- **6단 레이어 스택** — contact → key → ambient로 감쇠하는 스택 자동 생성, 레이어별 X·Y·blur·spread·opacity·color 개별 편집과 켜고 끄기, 직접 만지면 Manual로 분리되고 Re-sync로 복귀
+- **실제 UI 프리뷰** — Card · Floating Toolbar · Modal · Tactile Button · Input 5종을 Light/Dark 서피스에서 확인, 서피스 틴트 색·강도와 1px 엣지 라이트까지 조절
+- **프리셋 11종 + 내 프리셋** — Soft SaaS · Tactile pill · Material 3 L1–L5 · Neo-brutal(하드 오프셋) · Glass float · Studio key · Paper note, 현재 상태를 이름 붙여 저장·불러오기(localStorage)
+- **원클릭 내보내기** — `box-shadow` CSS, `--shadow-sm`~`2xl` 5단계 커스텀 프로퍼티, Tailwind v3 arbitrary value + v4 `@theme`, 디자인 토큰 JSON (복사·파일 다운로드)
+- 스테이지에 실시간 `box-shadow` 문자열·레이어 바·5단계 elevation 스케일, 다크/라이트 스튜디오 테마, 1600px 3열부터 390px 모바일까지 대응
+- `T` 테마 · `G` 그리드 · `1–5` 컴포넌트 · `E` 코드 · 다이얼 방향키
+
+```bash
+cd dailyapp/apps/2026-12-08-shadow-elevation-lab
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
