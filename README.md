@@ -13,6 +13,7 @@
 | 04 | 2026-12-06 | **[IPO & Yield Desk](apps/2026-12-06-ipo-yield-desk/)** | 공모주 증거금·배정 주수를 계산하고 상장일 −40%~+300% 시나리오의 순손익·손익분기·수익률을 표와 차트로 보는 청약 시뮬레이터 |
 | 05 | 2026-12-07 | **[Type Scale & Fluid Grid Studio](apps/2026-12-07-type-scale-grid/)** | 모듈러 타입 스케일을 clamp() 유동 스케일로 만들고, 12컬럼 그리드 위 세 가지 지면으로 확인해 CSS·Tailwind v4로 내보내는 타이포 스튜디오 |
 | 06 | 2026-12-08 | **[Shadow & Elevation Studio](apps/2026-12-08-shadow-elevation-lab/)** | 광원 다이얼에서 최대 6단 box-shadow 스택을 만들고 카드·툴바·모달·버튼·인풋 위에서 확인해 CSS·Tailwind·디자인 토큰으로 내보내는 그림자 스튜디오 |
+| 07 | 2026-12-09 | **[Bento Grid Studio](apps/2026-12-09-bento-grid-studio/)** | 카드 블록을 3–6컬럼 벤토 그리드에 조립하고 반응형으로 확인해 CSS Grid·Tailwind·Layout JSON으로 내보내는 레이아웃 컴포저 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -111,6 +112,23 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-08-shadow-elevation-lab
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 07 · Bento Grid Studio
+
+[![Bento Grid Studio](apps/2026-12-09-bento-grid-studio/preview.png)](apps/2026-12-09-bento-grid-studio/)
+
+- **벤토 캔버스** — 카드를 클릭해 선택하고 `col-span 1–4` · `row-span 1–3` · 순서 이동 · 복제 · 삭제, 캔버스 빈 곳을 누르면 선택 해제
+- **카드 아키타입 6종** — KPI Metric(스파크라인) · Feature Hero(아이콘+CTA) · Bar Chart · Media/Gradient Tile · Status/Checklist(진행 바) · Quote/Note, 카드마다 서피스 4종(Default · Inverted · Accent tint · Soft outline)
+- **그리드 토큰** — 컬럼 3–6, Gap 8–32px, Row height 110–180px, Radius 8–32px, Padding 16–36px, 캔버스 4종(Ivory · Paper · Graphite · Night) + 스튜디오 Dark/Light
+- **반응형 프리뷰** — Desktop(설정 컬럼) · Tablet(2컬럼 리플로우) · Mobile(1컬럼 스택), 스테이지가 좁으면 캔버스가 자동 축소(fit)되어 잘리지 않음
+- **프리셋 5종 + 내 프리셋** — Linear Feature Bento · Apple Keynote Grid · SaaS Metrics Board · Designer Portfolio · Editorial 3-Card, 현재 상태 저장/불러오기/삭제(localStorage)
+- **내보내기 3종** — Pure CSS Grid + HTML(반응형 미디어 쿼리), Tailwind CSS(`grid-cols-*` · `col-span-*` · `row-span-*`), Layout JSON. 코드 드로어에서 복사·파일 다운로드
+- `1–3` 뷰포트 · `T` 테마 · `E` 코드 · `[` `]` 스팬 · `←` `→` 순서 · `Del` 삭제, 1600px 3열부터 390px 모바일까지 대응
+
+```bash
+cd dailyapp/apps/2026-12-09-bento-grid-studio
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
