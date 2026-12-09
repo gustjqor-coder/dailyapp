@@ -14,6 +14,7 @@
 | 05 | 2026-12-07 | **[Type Scale & Fluid Grid Studio](apps/2026-12-07-type-scale-grid/)** | 모듈러 타입 스케일을 clamp() 유동 스케일로 만들고, 12컬럼 그리드 위 세 가지 지면으로 확인해 CSS·Tailwind v4로 내보내는 타이포 스튜디오 |
 | 06 | 2026-12-08 | **[Shadow & Elevation Studio](apps/2026-12-08-shadow-elevation-lab/)** | 광원 다이얼에서 최대 6단 box-shadow 스택을 만들고 카드·툴바·모달·버튼·인풋 위에서 확인해 CSS·Tailwind·디자인 토큰으로 내보내는 그림자 스튜디오 |
 | 07 | 2026-12-09 | **[Bento Grid Studio](apps/2026-12-09-bento-grid-studio/)** | 카드 블록을 3–6컬럼 벤토 그리드에 조립하고 반응형으로 확인해 CSS Grid·Tailwind·Layout JSON으로 내보내는 레이아웃 컴포저 |
+| 08 | 2026-12-10 | **[Mesh & Grain Backdrop Studio](apps/2026-12-10-mesh-grain-studio/)** | 다중 라디얼 메쉬 그라데이션과 필름 그레인을 캔버스에서 직접 만지고 CSS·SVG·JSON·PNG로 내보내는 배경 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -129,6 +130,23 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-09-bento-grid-studio
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 08 · Mesh & Grain Backdrop Studio
+
+[![Mesh & Grain Backdrop Studio](apps/2026-12-10-mesh-grain-studio/preview.png)](apps/2026-12-10-mesh-grain-studio/)
+
+- **인터랙티브 메쉬 캔버스** — 컬러 노드 4–6개를 캔버스에서 직접 드래그, X/Y·크기·불투명도 슬라이더와 색상 피커·HEX 입력, 노드 추가·삭제(최대 6개), 핸들 표시 토글
+- **블렌드 4종 + 베이스** — Normal · Screen · Multiply · Soft Light를 베이스 컬러 위에 합성, 비율 4종(16:9 Hero · 1:1 · 9:16 · 4:3 Card)
+- **필름 그레인** — SVG `feTurbulence` 그레인 강도 0–100%, 입자 Fine/Medium/Coarse, 흑백·컬러 토글, 시드 변주. 마무리로 가우시안 블러와 비네트
+- **셔플** — HSL 조화(analogous·split·triad·mono·duo)로 팔레트·좌표·그레인 시드를 한 번에 변주
+- **프리셋 5종 + 내 프리셋** — Nordic Dawn · Obsidian Copper · Matcha Mist · Electric Cobalt · Warm Paper Grain, 현재 상태 저장·불러오기·삭제(localStorage)와 새로고침 복원
+- **내보내기 4종** — 다중 `radial-gradient` + `background-blend-mode` + 그레인 data-URI CSS, 완전 독립 SVG, 상태 JSON, 오프스크린 Canvas2D PNG(1×·2×)
+- 다크/라이트 스튜디오 테마, `R` 셔플 · `D` 테마 · `H` 핸들 · `1–6` 노드 선택, 1600px 3열부터 1024px 2단·390px 1열까지 대응
+
+```bash
+cd dailyapp/apps/2026-12-10-mesh-grain-studio
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
