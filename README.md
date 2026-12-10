@@ -15,6 +15,7 @@
 | 06 | 2026-12-08 | **[Shadow & Elevation Studio](apps/2026-12-08-shadow-elevation-lab/)** | 광원 다이얼에서 최대 6단 box-shadow 스택을 만들고 카드·툴바·모달·버튼·인풋 위에서 확인해 CSS·Tailwind·디자인 토큰으로 내보내는 그림자 스튜디오 |
 | 07 | 2026-12-09 | **[Bento Grid Studio](apps/2026-12-09-bento-grid-studio/)** | 카드 블록을 3–6컬럼 벤토 그리드에 조립하고 반응형으로 확인해 CSS Grid·Tailwind·Layout JSON으로 내보내는 레이아웃 컴포저 |
 | 08 | 2026-12-10 | **[Mesh & Grain Backdrop Studio](apps/2026-12-10-mesh-grain-studio/)** | 다중 라디얼 메쉬 그라데이션과 필름 그레인을 캔버스에서 직접 만지고 CSS·SVG·JSON·PNG로 내보내는 배경 스튜디오 |
+| 09 | 2026-12-11 | **[SVG Pattern Studio](apps/2026-12-11-svg-pattern-studio/)** | 패턴 10종을 타일 단위로 조절하고 히어로·카드·버튼 목업 위에 적용해, 이음매 없는 CSS·SVG·PNG로 내보내는 벡터 패턴 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -147,6 +148,23 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-10-mesh-grain-studio
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 09 · SVG Pattern Studio
+
+[![SVG Pattern Studio](apps/2026-12-11-svg-pattern-studio/preview.png)](apps/2026-12-11-svg-pattern-studio/)
+
+- **패턴 10종** — Dot Matrix · Blueprint Grid · Crosshatch · Isometric(2:1 등각 육면체 3면 음영) · Diagonal · Organic Waves · Checker · Bauhaus Arcs · Halftone(반지름 그라데이션) · Plus Lattice
+- **정밀 컨트롤** — 타일 크기 24–140px, 선 두께/도트 반지름, 밀도(타일 안 2–10셀), 스태거, 회전 0–360°, 불투명도, 배경·잉크·액센트 3색(HEX 입력)
+- **회전도 심리스** — 회전각을 유리 근사로 스냅하고 `W = S√(m²+n²)` 초격자를 타일 크기로 사용해, 어떤 각도에서도 내보낸 CSS가 이음매 없이 반복
+- **프리뷰 2모드** — 타일 캔버스(50–240% 줌, 타일 경계 가이드)와 라이브 UI 목업(히어로·내비·프라이싱/프로덕트 카드·버튼에 적용)
+- **프리셋 6종 + 내 라이브러리** — Swiss Technical · Bauhaus Warm Dots · Blueprint Iso · Editorial Halftone · Neon Matrix · Deco Ribbon, 현재 상태 저장/불러오기/삭제(localStorage)와 새로고침 복원
+- **내보내기** — 원클릭 CSS(`background-image: url("data:image/svg+xml,…")` + `background-size`), SVG 코드 복사·다운로드, PNG·2× 고해상도 PNG
+- 다크/라이트 스튜디오 테마, `R` 셔플 · `1`/`2` 뷰 · `D` 테마 · `G` 가이드 · `Ctrl/⌘+C` CSS 복사, 1600px 3열부터 1024px·390px까지 대응
+
+```bash
+cd dailyapp/apps/2026-12-11-svg-pattern-studio
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
