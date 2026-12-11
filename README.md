@@ -16,6 +16,7 @@
 | 07 | 2026-12-09 | **[Bento Grid Studio](apps/2026-12-09-bento-grid-studio/)** | 카드 블록을 3–6컬럼 벤토 그리드에 조립하고 반응형으로 확인해 CSS Grid·Tailwind·Layout JSON으로 내보내는 레이아웃 컴포저 |
 | 08 | 2026-12-10 | **[Mesh & Grain Backdrop Studio](apps/2026-12-10-mesh-grain-studio/)** | 다중 라디얼 메쉬 그라데이션과 필름 그레인을 캔버스에서 직접 만지고 CSS·SVG·JSON·PNG로 내보내는 배경 스튜디오 |
 | 09 | 2026-12-11 | **[SVG Pattern Studio](apps/2026-12-11-svg-pattern-studio/)** | 패턴 10종을 타일 단위로 조절하고 히어로·카드·버튼 목업 위에 적용해, 이음매 없는 CSS·SVG·PNG로 내보내는 벡터 패턴 스튜디오 |
+| 10 | 2026-12-12 | **[Metric & Sparkline Studio](apps/2026-12-12-metric-sparkline-studio/)** | 스파크라인·미니 차트 6종으로 KPI 카드를 만들고, 호버 툴팁·3열 대시보드로 확인해 독립 SVG·PNG·React JSX로 내보내는 메트릭 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -165,6 +166,24 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-11-svg-pattern-studio
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 10 · Metric & Sparkline Studio
+
+[![Metric & Sparkline Studio](apps/2026-12-12-metric-sparkline-studio/preview.png)](apps/2026-12-12-metric-sparkline-studio/)
+
+- **차트 6종** — Smooth Area(그라데이션 채움 + 끝점 펄스) · Line(직선/스무스/스텝 + 포인트 마커) · Rounded Bars(최대·최소 강조) · Win/Loss Delta(0 기준선 위아래 컬러 분리) · Radial Ring(도넛 진행률 + 중앙 수치) · 7×4 Activity Heatmap
+- **데이터 편집** — 쉼표 입력, 24칸 인라인 표 편집, 시드 기반 생성(Rising·Falling·Volatile·Seasonal), 포인트 추가·삭제·역순
+- **호버 인터랙션** — 포인트·막대·히트맵 셀마다 세로 가이드와 툴팁(값 · 전 포인트 대비 Δ%) 이 따라옴
+- **KPI 카드 프리뷰** — 라벨·현재값·증감 배지·스파크라인이 결합된 단일 카드와, 같은 방향의 지표 3개(현재값 · 5-pt 이동평균 · 기간 Δ)를 늘어놓은 대시보드 뷰
+- **스타일 토큰** — 선 두께, 곡률(Tension), 코너 반경, 패딩, 막대 너비·라운드, 채움·마커·극값·가이드 토글, 팔레트 5종 + 커스텀 HEX, 다크/라이트 스튜디오 테마
+- **프리셋 5종 + 내 프리셋** — Stripe Revenue · Linear Velocity · Vercel Latency · Habit Streak · Portfolio Delta, 현재 상태 저장/불러오기/삭제(localStorage)와 새로고침 복원
+- **내보내기** — 독립 SVG 코드 복사·`.svg` 다운로드, 오프스크린 Canvas 1×/2× PNG, 데이터가 박힌 React `<Sparkline />` JSX 복사
+- 다크/라이트 테마, `1`–`6` 타입 · `G` 생성 · `V` 뷰 · `D` 테마 · `C` SVG 복사, 1600px 3열부터 1024px·390px까지 대응
+
+```bash
+cd dailyapp/apps/2026-12-12-metric-sparkline-studio
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
