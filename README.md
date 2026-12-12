@@ -17,6 +17,7 @@
 | 08 | 2026-12-10 | **[Mesh & Grain Backdrop Studio](apps/2026-12-10-mesh-grain-studio/)** | 다중 라디얼 메쉬 그라데이션과 필름 그레인을 캔버스에서 직접 만지고 CSS·SVG·JSON·PNG로 내보내는 배경 스튜디오 |
 | 09 | 2026-12-11 | **[SVG Pattern Studio](apps/2026-12-11-svg-pattern-studio/)** | 패턴 10종을 타일 단위로 조절하고 히어로·카드·버튼 목업 위에 적용해, 이음매 없는 CSS·SVG·PNG로 내보내는 벡터 패턴 스튜디오 |
 | 10 | 2026-12-12 | **[Metric & Sparkline Studio](apps/2026-12-12-metric-sparkline-studio/)** | 스파크라인·미니 차트 6종으로 KPI 카드를 만들고, 호버 툴팁·3열 대시보드로 확인해 독립 SVG·PNG·React JSX로 내보내는 메트릭 스튜디오 |
+| 11 | 2026-12-13 | **[Glass & Frost Studio](apps/2026-12-13-glass-frost-studio/)** | 배경 5종·글래스 프리셋 7종 위에서 블러·틴트·스페큘러 보더·그레인을 조율하고, 드래그되는 UI 카드로 확인해 CSS·Tailwind·JSX·JSON으로 내보내는 글래스모피즘 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -184,6 +185,25 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-12-metric-sparkline-studio
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 11 · Glass & Frost Studio
+
+[![Glass & Frost Studio](apps/2026-12-13-glass-frost-studio/preview.png)](apps/2026-12-13-glass-frost-studio/)
+
+- **배경 씬 5종** — Vision Halo(주광 메쉬) · Frosted Dark · Editorial Cream(세리프 지면) · Neon Mesh · Aurora, 씬마다 크리스프 도형·포토 타이포가 블러 뒤로 지나감
+- **글래스 프리셋 7종** — visionOS Frost · Smoked Slate · Cream Vellum · Specular Chrome · Frosted Milk · Neon Rim · Bare Clear
+- **정밀 컨트롤 10종** — Blur(0–60px) · Saturation · Brightness · Tint 컬러/불투명도 · Border 두께/광량 · Light angle · Inner glow · Radius · Surface noise(feTurbulence 그레인)
+- **라이브 프리뷰** — 760×640 캔버스 위 내비 바 · KPI 위젯 · 미디어 패스 카드 · 알림 토스트 · 버튼 칩 · 플로팅 독 6종을 **드래그**해 배경이 블러 뒤로 비치는 정도를 체감, 경계 클램프 · 배치 초기화 · 그리드/배경 토글
+- **스페큘러 보더** — `padding` + `mask-composite: exclude`로 상단/좌측 광원이 도는 1px대 보더를 그리고, Light angle로 시엔과 함께 회전
+- **내보내기 4탭** — CSS(::before 보더 · ::after 그레인 포함) · Tailwind 유틸리티 · 인라인 스타일 React `<GlassSurface>` · `glass-frost/v1` JSON 토큰, 원클릭 복사 + `.css` 다운로드
+- **내 프리셋 + 상태 복원** — 이름 붙여 저장/적용/삭제(localStorage), 씬·테마·탭·카드 위치까지 새로고침 후 복원
+- **가독성 추정** — 표면 위 잉크 대비를 WCAG로 근사해 AAA/AA/AA large로 표시, 부족할 때 조정 힌트
+- `T` 테마 · `G` 그리드 · `R` 배치 초기화, 1600px 3열 → 1024px 2열 → 390px 세로 스택 카드까지 대응
+
+```bash
+cd dailyapp/apps/2026-12-13-glass-frost-studio
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
