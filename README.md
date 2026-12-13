@@ -18,6 +18,7 @@
 | 09 | 2026-12-11 | **[SVG Pattern Studio](apps/2026-12-11-svg-pattern-studio/)** | 패턴 10종을 타일 단위로 조절하고 히어로·카드·버튼 목업 위에 적용해, 이음매 없는 CSS·SVG·PNG로 내보내는 벡터 패턴 스튜디오 |
 | 10 | 2026-12-12 | **[Metric & Sparkline Studio](apps/2026-12-12-metric-sparkline-studio/)** | 스파크라인·미니 차트 6종으로 KPI 카드를 만들고, 호버 툴팁·3열 대시보드로 확인해 독립 SVG·PNG·React JSX로 내보내는 메트릭 스튜디오 |
 | 11 | 2026-12-13 | **[Glass & Frost Studio](apps/2026-12-13-glass-frost-studio/)** | 배경 5종·글래스 프리셋 7종 위에서 블러·틴트·스페큘러 보더·그레인을 조율하고, 드래그되는 UI 카드로 확인해 CSS·Tailwind·JSX·JSON으로 내보내는 글래스모피즘 스튜디오 |
+| 12 | 2026-12-14 | **[Icon & Favicon Kit Studio](apps/2026-12-14-icon-favicon-studio/)** | 심볼 22종·모노그램·커스텀 SVG로 앱 아이콘을 만들고, iOS 홈·Android 마스크·브라우저 탭·독·작업 표시줄에서 확인해 `<head>` 태그·manifest·SVG·PNG 4종 키트로 내보내는 파비콘 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -204,6 +205,24 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-13-glass-frost-studio
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 12 · Icon & Favicon Kit Studio
+
+[![Icon & Favicon Kit Studio](apps/2026-12-14-icon-favicon-studio/preview.png)](apps/2026-12-14-icon-favicon-studio/)
+
+- **아이콘 컴포저** — 배경 4종(Solid · Linear 각도 · Radial · Glassy Glow) × 전경 3종(내장 SVG 심볼 22종 · 모노그램 1–2글자 · 커스텀 SVG 붙여넣기)
+- **정밀 컨트롤** — 전경 크기 40–90% 세이프존 · X/Y 오프셋 ±12% · 회전 ±180° · 코너 곡률 0–50% · **Apple 스쿼클 근사**(초타원 n = 2 + 18(1−r/50)³, r=22% ≈ n5) · 내측 베벨 링 · 광택 시엔 · 미세 그레인 · 심볼 섀도
+- **플랫폼 목업 7종 동시 확인** — iOS 홈(스쿼클 + 앱 이름 + 16/32px 세이프존 토글) · Android 적응형 원형/스쿼클 마스크 · 브라우저 탭 라이트·다크(16·32px) · macOS 독 · Windows 작업 표시줄 · 채팅 아바타 · 북마크 바 (모두 같은 SVG 생성 함수)
+- **내보내기 3탭** — `<head>` 태그 8줄 · `site.webmanifest` JSON · 독립 `favicon.svg`, 원클릭 복사(폴백 포함) + SVG/PNG 16·32·180·512 다운로드
+- **프리셋 8종 + 내 프리셋** — Raycast Flame · Linear Slate · Notion Ink · Vercel Mono · Arc Sunset · Emerald Utility · Nordic Frost · Midnight Violet, 이름 붙여 저장/적용/삭제(localStorage)
+- **가독성 패널** — 잉크 대 두 스톱의 WCAG 대비와 `AA text`/`3:1 graphic` 배지, 16·24·32·48px 실물 스트립
+- **모노그램 PNG 정합** — 래스터할 때만 Inter 서브셋(약 22KB)을 SVG 안에 넣어 화면과 픽셀이 일치하고, 내보내는 SVG 코드는 깨끗하게 유지
+- `T` 테마 · `G` 가이드 · `S` 저장 · `C` 복사, 1600px 3열 → 1560px 2열 → 1180px 스테이지 스택 → 1024px 1열 → 390px 모바일, 외부 요청 0(`file://` 동작)
+
+```bash
+cd dailyapp/apps/2026-12-14-icon-favicon-studio
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
