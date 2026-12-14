@@ -19,6 +19,7 @@
 | 10 | 2026-12-12 | **[Metric & Sparkline Studio](apps/2026-12-12-metric-sparkline-studio/)** | 스파크라인·미니 차트 6종으로 KPI 카드를 만들고, 호버 툴팁·3열 대시보드로 확인해 독립 SVG·PNG·React JSX로 내보내는 메트릭 스튜디오 |
 | 11 | 2026-12-13 | **[Glass & Frost Studio](apps/2026-12-13-glass-frost-studio/)** | 배경 5종·글래스 프리셋 7종 위에서 블러·틴트·스페큘러 보더·그레인을 조율하고, 드래그되는 UI 카드로 확인해 CSS·Tailwind·JSX·JSON으로 내보내는 글래스모피즘 스튜디오 |
 | 12 | 2026-12-14 | **[Icon & Favicon Kit Studio](apps/2026-12-14-icon-favicon-studio/)** | 심볼 22종·모노그램·커스텀 SVG로 앱 아이콘을 만들고, iOS 홈·Android 마스크·브라우저 탭·독·작업 표시줄에서 확인해 `<head>` 태그·manifest·SVG·PNG 4종 키트로 내보내는 파비콘 스튜디오 |
+| 13 | 2026-12-15 | **[Frame Studio](apps/2026-12-15-screenshot-frame-studio/)** | 스크린샷을 카드·macOS 창·iPhone 프레임에 감싸고 배경·캡션을 얹어 PNG 1×/2× 목업으로 내보내는 스크린샷 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -223,6 +224,25 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-14-icon-favicon-studio
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 13 · Frame Studio
+
+[![Frame Studio](apps/2026-12-15-screenshot-frame-studio/preview.png)](apps/2026-12-15-screenshot-frame-studio/)
+
+- **내장 샘플 6종 + 업로드** — Analytics · Wallet · Editor · Design System · Player · Inbox를 SVG 벡터로 내장, 파일 업로드·드래그 앤 드롭·⌘V 붙여넣기 지원
+- **프레임 5종** — Clean Card · macOS Light/Dark(신호등 + URL 입력) · iPhone 15(다이나믹 아일랜드·베젤·홈 인디케이터 + Fill/Fit) · No Frame
+- **캔버스 5종** — 16:9 1600×900 · 4:3 1600×1200 · 1:1 1200×1200 · OG 1200×630 · Auto(프레임에 딱 맞춤)
+- **지오메트리 5개 슬라이더** — Padding · Radius · Shadow(2단 드롭섀도) · Scale · Tilt(어파인 3D + 측면 슬래브)
+- **배경 10종 + 커스텀** — Paper · Porcelain · Carbon · Dusk · Aurora · Blush · Emerald · Grid · Blueprint · Quartz, Solid/Linear/Mesh/Grid × 두 색 × 각도. 캡션 잉크는 배경 휘도로 자동
+- **캡션 바** — Top/Bottom/Off + 제목·부제목·배지, 비우면 그 요소만 사라지고 길면 자동 축약
+- **내보내기** — 화면과 **같은 SVG**에서 PNG 1×/2×(예: 3200×1800) 다운로드 + 클립보드 이미지 복사, Inter·JetBrains Mono를 SVG에 임베드해 픽셀 일치
+- **프리셋 6종 + 내 프리셋** — Editorial Paper · Night Shift · App Store · OG Cobalt · Studio Bright · Mono Dark, 저장/적용/삭제(localStorage, 스크린샷은 유지하고 룩만 적용)
+- `T` 테마 · `C` 캡션 · `R` 리셋 · `⌘V` 붙여넣기, 1600px 3열 → 1360px 2열 → 980px 1열 → 390px 모바일, 외부 요청 0(`file://` 동작)
+
+```bash
+cd dailyapp/apps/2026-12-15-screenshot-frame-studio
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
