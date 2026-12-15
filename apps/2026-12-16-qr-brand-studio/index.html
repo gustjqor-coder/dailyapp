@@ -135,6 +135,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
   background:var(--accent);border:2px solid var(--panel);margin-top:-6px;cursor:grab;
   box-shadow:0 2px 6px rgba(0,0,0,.4)}
 input[type=range]:active::-webkit-slider-thumb{cursor:grabbing}
+.two-sliders{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.two-sliders .lbl{margin-bottom:2px}
 .range-val{font-family:var(--mono);font-size:10.5px;color:var(--muted);min-width:38px;text-align:right;
   font-variant-numeric:tabular-nums}
 
@@ -593,9 +595,15 @@ input[type=range]:active::-webkit-slider-thumb{cursor:grabbing}
             </div>
             <div class="hint" id="uploadHint">PNG·SVG·JPG · 배지 안에 맞춰 들어갑니다.</div>
           </div>
-          <div id="logoScaleRow">
-            <div class="lbl">배지 크기 <em id="logoScaleVal">22%</em></div>
-            <div class="range-row"><input type="range" id="logoScale" min="10" max="34" step="1" value="22"></div>
+          <div id="logoScaleRow" class="two-sliders">
+            <div>
+              <div class="lbl">배지 크기 <em id="logoScaleVal">20%</em></div>
+              <div class="range-row"><input type="range" id="logoScale" min="10" max="34" step="1" value="20"></div>
+            </div>
+            <div>
+              <div class="lbl">배지 여백 <em id="logoPadVal">14%</em></div>
+              <div class="range-row"><input type="range" id="logoPad" min="4" max="26" step="1" value="14"></div>
+            </div>
           </div>
           <div id="logoPlateRow">
             <div class="lbl">배지 배경</div>
@@ -1022,7 +1030,7 @@ var QREngine = (function () {
     angle: 135,
     eyeCustom: false,
     eyeColor: '#12131A',
-    logo: { mode: 'mono', text: 'P', symbol: 'spark', scale: 20, plate: 'bg', plateColor: '#FFFFFF', src: '' },
+    logo: { mode: 'mono', text: 'P', symbol: 'spark', scale: 20, pad: 14, plate: 'bg', plateColor: '#FFFFFF', src: '' },
     frame: 'badge',
     badge: { cta: 'SCAN ME', sub: 'Scan to connect' },
     card: { name: 'Perry', role: 'Product Designer', org: 'ATELIER', contact: 'perry@atelier.kr' },
@@ -1277,6 +1285,8 @@ var QREngine = (function () {
     var side = rect.s, x = rect.x, y = rect.y;
     var cx = x + side / 2, cy = y + side / 2;
     var plateFill = lg.plate === 'white' ? '#FFFFFF' : (lg.plate === 'custom' ? lg.plateColor : st.bg);
+    var padPct = clamp(lg.pad == null ? 14 : +lg.pad, 2, 30) / 100;
+    var inner = side * (1 - 2 * padPct);
     var ink = isLight(plateFill) ? '#101116' : '#FFFFFF';
     var r = side * 0.26;
     var out = '';
@@ -1286,20 +1296,20 @@ var QREngine = (function () {
     if (lg.mode === 'mono') {
       var txt = (lg.text || '').slice(0, 3);
       if (txt) {
-        var fs = side * (txt.length >= 3 ? 0.37 : txt.length === 2 ? 0.46 : 0.58);
+        var fs = inner * (txt.length >= 3 ? 0.44 : txt.length === 2 ? 0.55 : 0.7);
         out += '<text x="' + n(cx) + '" y="' + n(cy + fs * 0.355) + '" text-anchor="middle" font-size="' + n(fs) +
           '" font-weight="700" fill="' + ink + '" letter-spacing="' + n(-fs * 0.02) + '">' + esc(txt) + '</text>';
       }
     } else if (lg.mode === 'symbol') {
       var p = SYMBOLS[lg.symbol] || SYMBOLS.spark;
-      var s = side * 0.92, k = s / 24;
+      var s = inner * 1.45, k = s / 24;
       out += '<g clip-path="url(#' + clipId + ')"><g transform="translate(' + n(cx - s / 2) + ',' + n(cy - s / 2) + ') scale(' +
         n(k) + ')" fill="none" stroke="' + ink + '" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' +
         '<path d="' + p + '"/></g></g>';
     } else if (lg.mode === 'upload' && lg.src) {
-      var pad = side * 0.13;
+      var pad = (side - inner) / 2;
       out += '<image clip-path="url(#' + clipId + ')" x="' + n(x + pad) + '" y="' + n(y + pad) + '" width="' +
-        n(side - pad * 2) + '" height="' + n(side - pad * 2) + '" preserveAspectRatio="xMidYMid meet" href="' +
+        n(inner) + '" height="' + n(inner) + '" preserveAspectRatio="xMidYMid meet" href="' +
         lg.src.replace(/"/g, '&quot;') + '"/>';
     }
     out += '</g>';
@@ -1635,6 +1645,8 @@ var QREngine = (function () {
     $('#logoColorRow').style.display = state.logo.mode !== 'none' && state.logo.plate === 'custom' ? '' : 'none';
     $('#logoScale').value = state.logo.scale;
     $('#logoScaleVal').textContent = state.logo.scale + '%';
+    $('#logoPad').value = state.logo.pad;
+    $('#logoPadVal').textContent = state.logo.pad + '%';
     $('#monoInput').value = state.logo.text;
     $('#logoColor').value = (state.logo.plateColor || '#ffffff').toLowerCase();
     $('#logoColorHex').value = (state.logo.plateColor || '#FFFFFF').toUpperCase();
@@ -1905,6 +1917,7 @@ var QREngine = (function () {
     });
     $('#monoInput').addEventListener('input', function () { setState({ logo: { text: this.value.slice(0, 3) } }); });
     $('#logoScale').addEventListener('input', function () { setState({ logo: { scale: +this.value } }, 0); });
+    $('#logoPad').addEventListener('input', function () { setState({ logo: { pad: +this.value } }, 0); });
     $$('#logoPlateSeg button').forEach(function (b) {
       b.addEventListener('click', function () { setState({ logo: { plate: b.dataset.plate } }, 0); });
     });
