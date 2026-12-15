@@ -20,6 +20,7 @@
 | 11 | 2026-12-13 | **[Glass & Frost Studio](apps/2026-12-13-glass-frost-studio/)** | 배경 5종·글래스 프리셋 7종 위에서 블러·틴트·스페큘러 보더·그레인을 조율하고, 드래그되는 UI 카드로 확인해 CSS·Tailwind·JSX·JSON으로 내보내는 글래스모피즘 스튜디오 |
 | 12 | 2026-12-14 | **[Icon & Favicon Kit Studio](apps/2026-12-14-icon-favicon-studio/)** | 심볼 22종·모노그램·커스텀 SVG로 앱 아이콘을 만들고, iOS 홈·Android 마스크·브라우저 탭·독·작업 표시줄에서 확인해 `<head>` 태그·manifest·SVG·PNG 4종 키트로 내보내는 파비콘 스튜디오 |
 | 13 | 2026-12-15 | **[Frame Studio](apps/2026-12-15-screenshot-frame-studio/)** | 스크린샷을 카드·macOS 창·iPhone 프레임에 감싸고 배경·캡션을 얹어 PNG 1×/2× 목업으로 내보내는 스크린샷 스튜디오 |
+| 14 | 2026-12-16 | **[QR & Brand Badge Studio](apps/2026-12-16-qr-brand-studio/)** | 순수 JS로 직접 만든 표준 QR 엔진 위에서 모듈·눈 모양·그라데이션·중앙 로고·배지/명함 프레임을 조율해 실제로 스캔되는 SVG·PNG를 내보내는 QR 디자인 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -243,6 +244,25 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-15-screenshot-frame-studio
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 14 · QR & Brand Badge Studio
+
+[![QR & Brand Badge Studio](apps/2026-12-16-qr-brand-studio/preview.png)](apps/2026-12-16-qr-brand-studio/)
+
+- **직접 구현한 QR 엔진 (ISO/IEC 18004)** — Byte 모드 · 오류 복원 L/M/Q/H · 버전 1–40 자동 선택 · 8개 마스크 페널티 비교 · Reed–Solomon ECC/인터리브를 순수 JS로. 결과 매트릭스는 ZXing으로 실제 디코드 검증
+- **콘텐츠 4종** — URL · Wi-Fi(`WIFI:T:WPA;S:…;P:…;;` 이스케이프·숨김 SSID) · 연락처(vCard 3.0) · 텍스트. 비ASCII는 **ECI 26(UTF-8)** 로 선언해 한국어도 안전
+- **모듈 5종 × 눈 4종** — Square · Rounded · Dots · Diamond · Classy / Square · Rounded · Leaf · Circle, 60개 조합 전부 스캔 검증
+- **컬러 & 그라데이션** — 단색/선형(각도 0–360°) · 배경색 · 눈 색 분리, WCAG 대비 경고와 반전 QR 경고
+- **중앙 로고 배지** — 모노그램 1–3자 · 내장 심볼 12종 · 이미지 업로드/드래그/⌘V, 배지를 모듈 격자에 스냅해 녹아웃이 깔끔하고 손상량을 복원 한도(7/15/25/30%)와 비교
+- **프레임 3종** — QR 단독 · CTA 배지 카드("SCAN ME →" 문구 편집) · 85:55 미니 명함
+- **내보내기** — 미리보기와 같은 SVG 소스에서 SVG 다운로드/복사, PNG 1×·2×(Inter 서브셋 임베드로 픽셀 일치)
+- **프리셋 6종 + 내 프리셋**(localStorage 저장/적용/삭제, 상태·테마 복원), 인쇄 스펙(1× 모듈 크기·최소/권장 인쇄 폭)
+- `T` 테마 · `R` 리셋 · `C` SVG 복사 · `S` 저장 · `1`–`3` 프레임, 1600px 3열 → 1439px 세로 흐름 → 390px 모바일, 외부 요청 0(`file://` 동작)
+
+```bash
+cd dailyapp/apps/2026-12-16-qr-brand-studio
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
