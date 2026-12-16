@@ -21,6 +21,7 @@
 | 12 | 2026-12-14 | **[Icon & Favicon Kit Studio](apps/2026-12-14-icon-favicon-studio/)** | 심볼 22종·모노그램·커스텀 SVG로 앱 아이콘을 만들고, iOS 홈·Android 마스크·브라우저 탭·독·작업 표시줄에서 확인해 `<head>` 태그·manifest·SVG·PNG 4종 키트로 내보내는 파비콘 스튜디오 |
 | 13 | 2026-12-15 | **[Frame Studio](apps/2026-12-15-screenshot-frame-studio/)** | 스크린샷을 카드·macOS 창·iPhone 프레임에 감싸고 배경·캡션을 얹어 PNG 1×/2× 목업으로 내보내는 스크린샷 스튜디오 |
 | 14 | 2026-12-16 | **[QR & Brand Badge Studio](apps/2026-12-16-qr-brand-studio/)** | 순수 JS로 직접 만든 표준 QR 엔진 위에서 모듈·눈 모양·그라데이션·중앙 로고·배지/명함 프레임을 조율해 실제로 스캔되는 SVG·PNG를 내보내는 QR 디자인 스튜디오 |
+| 15 | 2026-12-17 | **[Halftone & Dither Studio](apps/2026-12-17-halftone-dither-studio/)** | 사진 한 장을 원형·다이아몬드 하프톤, 라인 스크린, 플로이드-스타인버그·바이어 디더로 바꾸고 리소그래프 잉크와 종이 질감을 얹어 SVG·PNG로 내보내는 프린트 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -263,6 +264,25 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-16-qr-brand-studio
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 15 · Halftone & Dither Studio
+
+[![Halftone & Dither Studio](apps/2026-12-17-halftone-dither-studio/preview.png)](apps/2026-12-17-halftone-dither-studio/)
+
+- **스크린 5종** — Halftone Dot(회전 격자 원형 도트) · Diamond Screen · Line Screen(폭이 변하는 리본 폴리곤) · Floyd–Steinberg(서펜타인 오차 확산) · Bayer 4×4(정렬 디더)
+- **잉크 분판 1–3색** — 한 장의 톤을 잉크별 창으로 나눠 각자 스크린에 태우고, 같은 각도·피치라 도트가 동심으로 겹쳐 리소그래프의 겹침(등록 오차) 느낌을 냅니다. 하이라이트는 지수 커브로 종이를 남깁니다
+- **룩 6종 + 직접 지정** — Riso Coral · Newsprint · Sunset Duo · Midnight Plate(암색 종이 반전) · Fern Trio(3색) · Carbon Chalk, 종이·잉크 HEX 직접 편집과 INVERT
+- **튜닝 7종** — 대비 · 감마 · 도트 피치 4–24px · 스크린 각도 0–90° · 도트 게인 · 종이 질감 · 잉크 밀도 (256단 LUT로 톤을 즉시 재계산)
+- **소스** — 절차적으로 그린 내장 샘플 5종 + 업로드·드래그·`⌘V` 붙여넣기(3:2 cover)
+- **비교 슬라이더** — 아트보드를 좌우로 드래그해 프린트/원본을 겹쳐 보고, `프린트` 보기로 결과만 크게
+- **내보내기** — 도트·라인·디더 전부 **벡터 SVG**(종이 그레인은 128px 노이즈 패턴으로 임베드), 화면과 같은 기하로 그린 PNG 1×·2×(1200×800 / 2400×1600), SVG 코드 복사
+- **프리셋** — 내장 6종 + 내 프리셋 저장/적용/삭제(localStorage, 최대 12개), 새로고침 시 상태·테마 복원, 인쇄 스펙 패널(화면 주파수·lpi·잉크 면적·마크 수)
+- `T` 테마 · `R` 리셋 · `S` 저장 · `C` 복사 · `D` 비교선 중앙 · `1`–`5` 스크린, 1600px 3열 → 1439px 세로 흐름 → 390px 모바일, 외부 요청 0(`file://` 동작)
+
+```bash
+cd dailyapp/apps/2026-12-17-halftone-dither-studio
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
