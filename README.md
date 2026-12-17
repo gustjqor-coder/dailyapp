@@ -22,6 +22,7 @@
 | 13 | 2026-12-15 | **[Frame Studio](apps/2026-12-15-screenshot-frame-studio/)** | 스크린샷을 카드·macOS 창·iPhone 프레임에 감싸고 배경·캡션을 얹어 PNG 1×/2× 목업으로 내보내는 스크린샷 스튜디오 |
 | 14 | 2026-12-16 | **[QR & Brand Badge Studio](apps/2026-12-16-qr-brand-studio/)** | 순수 JS로 직접 만든 표준 QR 엔진 위에서 모듈·눈 모양·그라데이션·중앙 로고·배지/명함 프레임을 조율해 실제로 스캔되는 SVG·PNG를 내보내는 QR 디자인 스튜디오 |
 | 15 | 2026-12-17 | **[Halftone & Dither Studio](apps/2026-12-17-halftone-dither-studio/)** | 사진 한 장을 원형·다이아몬드 하프톤, 라인 스크린, 플로이드-스타인버그·바이어 디더로 바꾸고 리소그래프 잉크와 종이 질감을 얹어 SVG·PNG로 내보내는 프린트 스튜디오 |
+| 16 | 2026-12-18 | **[Wave & Section Divider Studio](apps/2026-12-18-wave-divider-studio/)** | 다층 웨이브·산맥·블롭·슬랜트·스텝·이중 능선 SVG 섹션 디바이더를 만들고 실제 히어로↔콘텐츠 목업에서 확인해 SVG·CSS Data URI·React로 내보내는 디바이더 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -283,6 +284,24 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-17-halftone-dither-studio
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 16 · Wave & Section Divider Studio
+
+[![Wave & Section Divider Studio](apps/2026-12-18-wave-divider-studio/preview.png)](apps/2026-12-18-wave-divider-studio/)
+
+- **셰이프 6종** — Smooth Wave(사인 두 겹) · Layered Peaks(각진 산맥 능선) · Organic Blob Edge(비대칭 유기 곡선) · Asymmetric Tilt(멀티 앵글 슬랜트 컷) · Stepped / Pixel(계단형 디지털 컷) · Double Crest(쌍봉 이중 능선)
+- **스택 1–5층 + 기하** — 층별 독립 시드 리듬, `Spread`(층 간격)와 `Fade`(뒷층 투명도), `crest→섹션 색` 그라데이션 보간. 높이 56–280px · 진폭 · 복잡도 · 시드(랜덤) · 좌우 반전 Flip X
+- **상하 위치 3종** — 하단 경계(히어로 아래) · 상단 경계(콘텐츠 위) · Split(양쪽에서 만나는 대칭 리본)
+- **팔레트 & 룩 8종** — 히어로·크레스트·콘텐츠 3색 HEX/컬러피커 직접 편집, 배경 맞바꾸기·HSL 제안, Midnight Aurora · Sunset Ridge · Mint Cloud · Swiss Slant · Pixel Dusk · Dune Crest · Top Tide · Split Coral(실제 셰이프 축소판 카드)
+- **실전 섹션 프리뷰** — 히어로 → 디바이더 → 콘텐츠가 이어진 라이브 랜딩 목업을 브라우저 프레임에 통째로, Desktop 1440 / Mobile 390 전환과 자동 스케일
+- **내보내기 3탭** — `preserveAspectRatio="none"` 반응형 SVG · CSS Data URI · 타입 붙은 React `WaveDivider.tsx`, 원클릭 복사 + `.svg`/`.css`/`.tsx` 파일과 투명 배경 PNG 1×·2× 다운로드
+- **프리셋** — 내장 룩 8종 + 내 프리셋 저장/적용/삭제(localStorage, 최대 12개), 새로고침 시 상태·테마·기기 복원, WCAG 명도대비 AA 체크
+- `T` 테마 · `R` 시드 · `F` 반전 · `1`–`6` 셰이프 · `D` 기기 · `C` 복사, 1600px 3열 → 1120px 세로 흐름 → 720px 1열, 외부 요청 0(`file://` 동작)
+
+```bash
+cd dailyapp/apps/2026-12-18-wave-divider-studio
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
