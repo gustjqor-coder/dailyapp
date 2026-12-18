@@ -23,6 +23,7 @@
 | 14 | 2026-12-16 | **[QR & Brand Badge Studio](apps/2026-12-16-qr-brand-studio/)** | 순수 JS로 직접 만든 표준 QR 엔진 위에서 모듈·눈 모양·그라데이션·중앙 로고·배지/명함 프레임을 조율해 실제로 스캔되는 SVG·PNG를 내보내는 QR 디자인 스튜디오 |
 | 15 | 2026-12-17 | **[Halftone & Dither Studio](apps/2026-12-17-halftone-dither-studio/)** | 사진 한 장을 원형·다이아몬드 하프톤, 라인 스크린, 플로이드-스타인버그·바이어 디더로 바꾸고 리소그래프 잉크와 종이 질감을 얹어 SVG·PNG로 내보내는 프린트 스튜디오 |
 | 16 | 2026-12-18 | **[Wave & Section Divider Studio](apps/2026-12-18-wave-divider-studio/)** | 다층 웨이브·산맥·블롭·슬랜트·스텝·이중 능선 SVG 섹션 디바이더를 만들고 실제 히어로↔콘텐츠 목업에서 확인해 SVG·CSS Data URI·React로 내보내는 디바이더 스튜디오 |
+| 17 | 2026-12-19 | **[OG & Social Preview Studio](apps/2026-12-19-og-social-studio/)** | 1200×630 Open Graph 이미지를 템플릿 5종으로 만들고 X·카카오톡·Slack·LinkedIn·Google 공유 미리보기에서 잘림을 확인해 SVG·PNG 1×/2×·`<meta>`·Next.js metadata로 내보내는 소셜 프리뷰 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -302,6 +303,23 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-18-wave-divider-studio
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 17 · OG & Social Preview Studio
+
+[![OG & Social Preview Studio](apps/2026-12-19-og-social-studio/preview.png)](apps/2026-12-19-og-social-studio/)
+
+- **템플릿 5종** (`1`–`5`) — Editorial Split(포인트 밴드) · SaaS Hero Badge(배지+칩) · Changelog / Release(릴리스 카드) · Minimal Quote(세리프 따옴표) · Metric / Launch(메트릭 카드+바 차트), 긴 글은 자동 축소·줄 수 제한
+- **콘텐츠 & 브랜드** — 아이브로·태그·제목(`\n` 줄바꿈)·설명·작성자·날짜·도메인·URL + 템플릿별 필드(칩·버전/변경 3줄·역할·Folio·메트릭 값/증감), 이니셜·심볼 6종·커스텀 SVG(스크립트 자동 제거)·없음 마크
+- **배경 & 타입** — 단색·리니어(각도)·래디얼, 도트/그리드 텍스처·강도, 컬러피커·HEX, 텍스트 정렬, 제목 크기 80–120%, **세이프존(1.91:1 · 1:1 중앙 크롭 630×630) 오버레이**
+- **플랫폼 미리보기 5종 + 그리드** — X Large Card · 카카오톡(1:1 중앙 크롭 썸네일) · Slack Unfurl · LinkedIn · Google 검색 스니펫. 실제 DOM 줄 수로 잘림을 감지해 **탭 빨간 점 · 카드별 ⚠ 경고 · 헤더 `잘림 N곳`** 표시 + 제목 `n / 60` · 설명 `n / 125` 글자 수 인디케이터
+- **단일 출처 `buildOgSVG()`** — 캔버스·미리보기·썸네일·SVG·PNG가 모두 같은 SVG. SVG 복사/다운로드(Inter·JetBrains Mono 임베드), PNG 1×(1200×630)·2×(2400×1260), `og:*`+`twitter:*` HTML `<meta>`, Next.js `export const metadata` 코드 복사
+- **룩 프리셋 8종 + 내 프리셋** — Editorial Paper · Midnight Grid · Release Ink · Quiet Quote · Sunset Metric · Cobalt Pop · Terminal Mint · Mono Press(룩만 적용·문구 유지), 커스텀 프리셋 저장/적용/삭제(localStorage, 최대 12), 상태·테마 복원
+- `T` 테마 · `1`–`5` 템플릿 · `S` 세이프존 · `C` 코드 복사, 1600px 3열 → 1180px 세로 흐름 → 760px 1열, 외부 요청 0(`file://` 동작), 자동 체크 162/162 통과
+
+```bash
+cd dailyapp/apps/2026-12-19-og-social-studio
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
