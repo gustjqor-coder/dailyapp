@@ -24,6 +24,7 @@
 | 15 | 2026-12-17 | **[Halftone & Dither Studio](apps/2026-12-17-halftone-dither-studio/)** | 사진 한 장을 원형·다이아몬드 하프톤, 라인 스크린, 플로이드-스타인버그·바이어 디더로 바꾸고 리소그래프 잉크와 종이 질감을 얹어 SVG·PNG로 내보내는 프린트 스튜디오 |
 | 16 | 2026-12-18 | **[Wave & Section Divider Studio](apps/2026-12-18-wave-divider-studio/)** | 다층 웨이브·산맥·블롭·슬랜트·스텝·이중 능선 SVG 섹션 디바이더를 만들고 실제 히어로↔콘텐츠 목업에서 확인해 SVG·CSS Data URI·React로 내보내는 디바이더 스튜디오 |
 | 17 | 2026-12-19 | **[OG & Social Preview Studio](apps/2026-12-19-og-social-studio/)** | 1200×630 Open Graph 이미지를 템플릿 5종으로 만들고 X·카카오톡·Slack·LinkedIn·Google 공유 미리보기에서 잘림을 확인해 SVG·PNG 1×/2×·`<meta>`·Next.js metadata로 내보내는 소셜 프리뷰 스튜디오 |
+| 18 | 2026-12-20 | **[Skeleton & Shimmer Studio](apps/2026-12-20-skeleton-shimmer-studio/)** | 프리셋 6종·블록 편집으로 로딩 스켈레톤을 설계하고 Shimmer Sweep·Pulse 모션과 Skeleton↔Loaded 대비를 확인해 CSS·Tailwind·React TSX로 내보내는 스켈레톤 & 쉬머 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -320,6 +321,24 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-19-og-social-studio
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 18 · Skeleton & Shimmer Studio
+
+[![Skeleton & Shimmer Studio](apps/2026-12-20-skeleton-shimmer-studio/preview.png)](apps/2026-12-20-skeleton-shimmer-studio/)
+
+- **프리셋 레이아웃 6종** (`1`–`6`) — Route / Place Card(썸네일+제목/서브/칩/버튼) · Feed / Article List(아바타+메타+본문 3줄×3행) · KPI & Chart Tile(라벨·칩+수치+10칸 바) · Profile & Settings(배너+아바타+폼 필드 3개) · Data Table(헤더+5행×4열) · Split Detail(좌 미디어+우 정보/액션)
+- **블록 커스텀 편집** — Avatar · Media · Title · Text Lines · Pill/Chip · Button 블록을 골라 **줄 수**(본문 줄·폼 필드·행·버튼·칩 수) · **너비 %** · **모서리 반경** · **간격**을 슬라이더로 조절, 미리보기 뼈대를 클릭해 블록 선택, `기본값` 리셋
+- **Skeleton ↔ Loaded 전환** — `Space` 또는 헤더 토글로 스켈레톤과 실제 콘텐츠(장소 카드 · 피드 · 대시보드 · 프로필 · 주문 테이블 · 여행 상세 — 인라인 SVG 일러스트 포함)를 오가며 비교, `Replay`로 Skeleton → 1.2초 → Loaded 로딩 재생
+- **모션** — Shimmer Sweep(대각선 광택 이동 · 속도 0.8–3.0s · 각도 -45°–45° · 하이라이트 폭 8–48%) · Pulse · Static, **`prefers-reduced-motion` 시뮬레이션 토글**(미리보기 정지 + 배지, 내보내기에는 미디어쿼리 항상 포함)
+- **서피스 & 컬러 · 룩** — Light · Dark · Lavender · Warm · Slate 프리셋 + 베이스/하이라이트 HEX·컬러피커(베이스 명도로 라이트/다크 서피스 자동 선택), 실제로 애니메이션되는 룩 카드 6종(Paper Shimmer · Midnight Sweep · Iris Glow · Soft Pulse · Warm Breath · Mono Static)
+- **내보내기 3탭 (단일 출처 `buildLayoutTree`)** — CSS(`:root` 변수 · `.sk-bone` · `@keyframes` · `prefers-reduced-motion`) · Tailwind(`tailwind.config` 커스텀 키프레임 + 임의값 유틸리티 + `motion-reduce:`) · React TSX(`SkeletonStyles` · `Bone` · 레이아웃 컴포넌트), 원클릭 복사 + `.css` / `.tsx` 다운로드
+- **내 프리셋** — 이름 붙여 최대 12개 저장·적용·삭제(localStorage), 상태·테마 복원, 좌측 Summary에 뼈대 수·크기·모션 주기 표시
+- `T` 테마 · `1`–`6` 레이아웃 · `Space` 로딩 전환 · `C` 코드 복사, 1600px 3열 → 1180px 세로 흐름 → 760px 1열, 외부 요청 0(`file://` 동작), 자동 체크 147/147 통과
+
+```bash
+cd dailyapp/apps/2026-12-20-skeleton-shimmer-studio
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
