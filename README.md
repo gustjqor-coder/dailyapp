@@ -25,6 +25,7 @@
 | 16 | 2026-12-18 | **[Wave & Section Divider Studio](apps/2026-12-18-wave-divider-studio/)** | 다층 웨이브·산맥·블롭·슬랜트·스텝·이중 능선 SVG 섹션 디바이더를 만들고 실제 히어로↔콘텐츠 목업에서 확인해 SVG·CSS Data URI·React로 내보내는 디바이더 스튜디오 |
 | 17 | 2026-12-19 | **[OG & Social Preview Studio](apps/2026-12-19-og-social-studio/)** | 1200×630 Open Graph 이미지를 템플릿 5종으로 만들고 X·카카오톡·Slack·LinkedIn·Google 공유 미리보기에서 잘림을 확인해 SVG·PNG 1×/2×·`<meta>`·Next.js metadata로 내보내는 소셜 프리뷰 스튜디오 |
 | 18 | 2026-12-20 | **[Skeleton & Shimmer Studio](apps/2026-12-20-skeleton-shimmer-studio/)** | 프리셋 6종·블록 편집으로 로딩 스켈레톤을 설계하고 Shimmer Sweep·Pulse 모션과 Skeleton↔Loaded 대비를 확인해 CSS·Tailwind·React TSX로 내보내는 스켈레톤 & 쉬머 스튜디오 |
+| 19 | 2026-12-21 | **[Toast & Notification Studio](apps/2026-12-21-toast-notification-studio/)** | 시나리오 6종·룩 6종으로 토스트·스낵바·상단 배너 알림을 만들고 스택 스테이지에서 실제로 띄워 CSS·Tailwind·React TSX로 내보내는 토스트 & 알림 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -339,6 +340,25 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-20-skeleton-shimmer-studio
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 19 · Toast & Notification Studio
+
+[![Toast & Notification Studio](apps/2026-12-21-toast-notification-studio/preview.png)](apps/2026-12-21-toast-notification-studio/)
+
+- **시나리오 프리셋 6종** (`1`–`6`) — Success Save · Action Undo · Upload Progress · Warning Quota · Error Retry(Persistent) · Top Announcement Banner(560px 와이드)
+- **실제로 동작하는 인터랙티브 스테이지** — 'Nimbus' 앱 목업 캔버스(라이트/다크) 위에 위치 6종(Top/Bottom × Left/Center/Right), `Trigger Toast` / `Stack 3` / `Clear All`, 자동 닫힘 프로그레스 바(1.5–8s) 또는 Persistent, 호버 시 타이머 일시정지(`⏸ PAUSED`), × 닫기·액션 클릭 피드백과 이벤트 로그
+- **스태킹 모드** — Expanded Gap(간격 스택) vs Collapsed Deck(한 장 뒤로 12px씩 겹쳐 쌓고 호버하면 펼침), Max Visible 1–5
+- **커스터마이징** — 제목·설명·액션 라벨 실시간 편집(라이브 토스트 즉시 반영), 아이콘 6종 + 표시 토글, Border Radius · Padding · Gap 슬라이더, Wide banner 토글
+- **룩 6종** — Vercel Crisp · Linear Midnight · Soft Tint · Glass Frost · Neo-Brutal · Terminal Mono(토큰이 적용된 미니 프리뷰 카드)
+- **모션 3종** — Slide + Spring · Fade Scale · Pop Bounce, `prefers-reduced-motion` 미디어쿼리 포함
+- **단일 출처 내보내기 3탭** — `buildToastCSS()` 하나로 스테이지 라이브 CSS · CSS(`:root`·톤 토큰·`.toast`·`@keyframes`·deck·reduced-motion) · Tailwind(`tailwind.config` 키프레임 + `toastTokens` + JSX) · React TSX(`useToast` 훅 + `ToastViewport` + `ToastStyles`), 원클릭 복사 + `.css`/`.tsx` 다운로드
+- **내 프리셋** — 이름 붙여 최대 12개 저장·적용·삭제(localStorage), 상태·테마·캔버스 복원, 손상된 저장값 클램프
+- `T` 테마 · `1–6` 시나리오 · `Space` 토스트 발사 · `C` 코드 복사, 1600px 3열 → 1180px 세로 흐름 → 760px 1열, 외부 요청 0(`file://` 동작), 자동 체크 143/143 통과
+
+```bash
+cd dailyapp/apps/2026-12-21-toast-notification-studio
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
