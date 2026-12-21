@@ -26,6 +26,7 @@
 | 17 | 2026-12-19 | **[OG & Social Preview Studio](apps/2026-12-19-og-social-studio/)** | 1200×630 Open Graph 이미지를 템플릿 5종으로 만들고 X·카카오톡·Slack·LinkedIn·Google 공유 미리보기에서 잘림을 확인해 SVG·PNG 1×/2×·`<meta>`·Next.js metadata로 내보내는 소셜 프리뷰 스튜디오 |
 | 18 | 2026-12-20 | **[Skeleton & Shimmer Studio](apps/2026-12-20-skeleton-shimmer-studio/)** | 프리셋 6종·블록 편집으로 로딩 스켈레톤을 설계하고 Shimmer Sweep·Pulse 모션과 Skeleton↔Loaded 대비를 확인해 CSS·Tailwind·React TSX로 내보내는 스켈레톤 & 쉬머 스튜디오 |
 | 19 | 2026-12-21 | **[Toast & Notification Studio](apps/2026-12-21-toast-notification-studio/)** | 시나리오 6종·룩 6종으로 토스트·스낵바·상단 배너 알림을 만들고 스택 스테이지에서 실제로 띄워 CSS·Tailwind·React TSX로 내보내는 토스트 & 알림 스튜디오 |
+| 20 | 2026-12-22 | **[Command Palette & Shortcut Studio](apps/2026-12-22-command-palette-studio/)** | ⌘K 커맨드 팔레트·키보드 단축키 UI를 시나리오 6종으로 만들고 실제로 검색·이동·서브메뉴 실행해 CSS·Tailwind·React TSX로 내보내는 커맨드 팔레트 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -359,6 +360,23 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-21-toast-notification-studio
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 20 · Command Palette & Shortcut Studio
+
+[![Command Palette & Shortcut Studio](apps/2026-12-22-command-palette-studio/preview.png)](apps/2026-12-22-command-palette-studio/)
+
+- **시나리오 프리셋 6종** (`1`–`6`) — Linear Issues · Raycast Launcher · Vercel Deploy · Notion Docs · Figma Canvas · E-Commerce Admin (각 11–13개 명령 + 서브메뉴)
+- **실제로 동작하는 ⌘K 팔레트 스테이지** — 시나리오별 미니 SaaS 앱 목업(라이트/다크 캔버스) 위에서 실시간 퍼지/부분 매칭 필터 + 매칭 글자 하이라이트, `↑`/`↓`/`Enter`/`Backspace`/`Esc`/`⌘K` 키보드 조작, 카테고리 그룹·아이콘·설명·키캡 단축키, 중첩 서브메뉴 드릴다운(Submenu Peek·브레드크럼·Backspace 복귀), 실행 시 하단 피드백 바 + 최근 실행 이벤트 로그, 테마·사이드바·리스트/보드 명령 효과
+- **커스터마이징** — 룩 6종(Linear Midnight · Raycast Glass · Vercel Crisp · Notion Paper · Arc Vivid · Terminal Mono, 토큰 반영 미니 프리뷰), Width(460–720px) · Border Radius(6–24px) · Backdrop Blur(0–24px) · Scrim Dim(0–70%) 슬라이더, Density 3종, 표시 토글 6종(Shortcuts · Icons · Group Headers · Footer Hints · Descriptions · Nested Submenu Preview), 키캡 스타일 3종(Raised · Flat · Outline), 모션 3종(Spring Pop · Fade Lift · Crisp Snap + `prefers-reduced-motion`)
+- **항목 편집** — 검색 플레이스홀더·활성 항목 라벨·단축키(`⇧⌘P` 파싱) 실시간 편집, 명령 추가/삭제(서브메뉴 자식 포함)
+- **단일 출처 내보내기 3탭** — `buildPaletteCSS()` 하나로 스테이지 라이브 CSS(`#cmdkRoot` 스코프) · CSS(`:root` 토큰·`.cmdk-backdrop`/`.cmdk-dialog`/`.cmdk-input`/`.cmdk-group`/`.cmdk-item`/`.cmdk-kbd`·`@keyframes`·reduced-motion) · Tailwind(`tailwind.config` 확장 + 임의값 유틸리티 JSX) · React TSX(`PALETTE_CSS` === CSS 탭 + `useCommandPalette` 훅 + `<CommandPalette />`), 원클릭 복사 + `.css`/`.tailwind.tsx`/`.tsx` 다운로드
+- **내 프리셋** — 이름 붙여 최대 12개 저장·적용·삭제(localStorage), 편집한 명령·상태·테마·캔버스 복원, 손상된 저장값 클램프
+- `T` 테마 · `1–6` 시나리오 · `⌘K`/`Ctrl+K` 팔레트 · `R` 모션 재생 · `C` 코드 복사, 1600px 3열 → 1180px 세로 흐름 → 760px 1열, 외부 요청 0(`file://` 동작), 자동 체크 94/94 통과
+
+```bash
+cd dailyapp/apps/2026-12-22-command-palette-studio
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
