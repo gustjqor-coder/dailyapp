@@ -27,6 +27,7 @@
 | 18 | 2026-12-20 | **[Skeleton & Shimmer Studio](apps/2026-12-20-skeleton-shimmer-studio/)** | 프리셋 6종·블록 편집으로 로딩 스켈레톤을 설계하고 Shimmer Sweep·Pulse 모션과 Skeleton↔Loaded 대비를 확인해 CSS·Tailwind·React TSX로 내보내는 스켈레톤 & 쉬머 스튜디오 |
 | 19 | 2026-12-21 | **[Toast & Notification Studio](apps/2026-12-21-toast-notification-studio/)** | 시나리오 6종·룩 6종으로 토스트·스낵바·상단 배너 알림을 만들고 스택 스테이지에서 실제로 띄워 CSS·Tailwind·React TSX로 내보내는 토스트 & 알림 스튜디오 |
 | 20 | 2026-12-22 | **[Command Palette & Shortcut Studio](apps/2026-12-22-command-palette-studio/)** | ⌘K 커맨드 팔레트·키보드 단축키 UI를 시나리오 6종으로 만들고 실제로 검색·이동·서브메뉴 실행해 CSS·Tailwind·React TSX로 내보내는 커맨드 팔레트 스튜디오 |
+| 21 | 2026-12-23 | **[Pricing Table & Toggle Studio](apps/2026-12-23-pricing-table-studio/)** | SaaS 요금제 테이블과 월/연간 결제 토글(할인 알약·가격 롤)을 시나리오 6종·룩 6종으로 만들고 비교 매트릭스까지 CSS·Tailwind·React TSX로 내보내는 프라이싱 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -377,6 +378,26 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-22-command-palette-studio
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 21 · Pricing Table & Toggle Studio
+
+[![Pricing Table & Toggle Studio](apps/2026-12-23-pricing-table-studio/preview.png)](apps/2026-12-23-pricing-table-studio/)
+
+- **시나리오 프리셋 6종** (`1`–`6`) — SaaS Starter(Free/Pro/Team) · AI Credits(Hobby/Builder/Scale) · Design System(Solo/Studio/Enterprise) · Developer API(Free/Growth/Custom) · Membership(Basic/Plus 2-tier) · Korean Local(₩·무료/프로/비즈니스), 4-tier 확장 시 Enterprise/Agency/Family 추가
+- **실제로 동작하는 요금제 스테이지** — 헤더 → 월/연간 슬라이딩 토글 + "Save 20%" 알약 → 카드 그리드 → 비교 매트릭스 → 보증 문구. 토글 시 가격 롤 애니메이션, CTA 클릭 시 하단 피드 바, Replay roll·Matrix 버튼
+- **통화 & 할인** — USD($)·KRW(₩)·EUR(€) 환산과 통화별 반올림·천 단위 콤마·연간 총액(`billed annually ($278/yr)`), 연간 할인율 0–40% 슬라이더(0%면 알약 숨김)
+- **룩 6종** — Vercel Crisp · Linear Midnight · Stripe Clean · Soft Tint · Neo-Brutal · Editorial Paper(토큰이 반영된 미니 프리뷰 카드, 세리프·하드 섀도·다크 반전 특징 카드)
+- **레이아웃 & 형태** — Standard ↔ Featured lift(`scale(1.045)` + 글로우/링), 2/3/4 tiers, 비교 매트릭스 토글(그룹·추천 열 강조), Card Radius(6–28px), Density 3종(Compact/Default/Airy), 강조색 스와치 9종 + HEX + 컬러피커(글자색 대비 자동)
+- **플랜 편집** — 티어 탭으로 플랜 이름·배지·월 가격·CTA 라벨·설명을 실시간 편집, Highlight 토글로 추천 카드 전환, Custom 티어는 가격 대신 "Custom" 라벨
+- **표시 토글 4종** — Show savings badge · Show "Popular" ribbon · Show seat / unit subtext · Show guarantee footnote
+- **단일 출처 내보내기 3탭** — `buildPricingCSS()` 하나로 스테이지 라이브 CSS(`#ptStage` 스코프) · CSS(`:root` 토큰·`.pr-*` 컴포넌트·`@keyframes pr-roll/pr-pop`·reduced-motion·반응형) · Tailwind(`tailwind.config` 확장 + 임의값 유틸리티 JSX + 월/연간 state) · React TSX(`PRICING_CSS` === CSS 탭 + `CONFIG`/`TIERS`/`MATRIX` + `<PricingTable />`), 원클릭 복사 + `.css`/`.tailwind.tsx`/`.tsx` 다운로드
+- **내 프리셋** — 이름 붙여 최대 12개 저장·적용·삭제(localStorage), 편집한 플랜·상태·테마 복원, 손상된 저장값 클램프
+- `T` 테마 · `1–6` 시나리오 · `B` 월/연간 · `C` 코드 복사, 1600px 3열 → 1180px 세로 흐름 → 760px 1열, 외부 요청 0(`file://` 동작), 자동 체크 106/106 통과
+
+```bash
+cd dailyapp/apps/2026-12-23-pricing-table-studio
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
