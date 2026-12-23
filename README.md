@@ -28,6 +28,7 @@
 | 19 | 2026-12-21 | **[Toast & Notification Studio](apps/2026-12-21-toast-notification-studio/)** | 시나리오 6종·룩 6종으로 토스트·스낵바·상단 배너 알림을 만들고 스택 스테이지에서 실제로 띄워 CSS·Tailwind·React TSX로 내보내는 토스트 & 알림 스튜디오 |
 | 20 | 2026-12-22 | **[Command Palette & Shortcut Studio](apps/2026-12-22-command-palette-studio/)** | ⌘K 커맨드 팔레트·키보드 단축키 UI를 시나리오 6종으로 만들고 실제로 검색·이동·서브메뉴 실행해 CSS·Tailwind·React TSX로 내보내는 커맨드 팔레트 스튜디오 |
 | 21 | 2026-12-23 | **[Pricing Table & Toggle Studio](apps/2026-12-23-pricing-table-studio/)** | SaaS 요금제 테이블과 월/연간 결제 토글(할인 알약·가격 롤)을 시나리오 6종·룩 6종으로 만들고 비교 매트릭스까지 CSS·Tailwind·React TSX로 내보내는 프라이싱 스튜디오 |
+| 22 | 2026-12-24 | **[Button & Micro-Interaction Studio](apps/2026-12-24-button-micro-studio/)** | 버튼 6상태 매트릭스·4가지 마이크로 인터랙션·6종 룩을 라이브 프리뷰에서 눌러 보고 CSS·Tailwind·React TSX로 내보내는 버튼 & 마이크로 인터랙션 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -398,6 +399,24 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-23-pricing-table-studio
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 22 · Button & Micro-Interaction Studio
+
+[![Button & Micro-Interaction Studio](apps/2026-12-24-button-micro-studio/preview.png)](apps/2026-12-24-button-micro-studio/)
+
+- **시나리오 6종** (`1`–`6`) — Primary CTA(Get started / Watch demo) · Checkout Pay(Pay ₩24,000 / Apply coupon) · Icon & Split Button(Deploy ▾ 환경 메뉴 / ☆ Star 1.4k) · Loading & Success(Save changes → Saving… → Saved ✓) · Destructive Confirm(Delete project / Cancel) · Social / Auth(Continue with Google / Apple)
+- **인터랙티브 상태 매트릭스 + 라이브 스테이지** — Default · Hover · Active/Pressed · Focus Ring · Loading · Disabled 6칸 비교 매트릭스와, 실제로 hover·press·click 되는 1.15× 라이브 프리뷰. 클릭하면 1.1초 Loading(스피너·`aria-busy`) → 1.5초 Success(성공색·✓) 시퀀스, 하단 피드에 Hover/Press/Click 기록, `Replay loading`·`R` 재생
+- **룩 6종** — Stripe Clean · Linear Midnight(다크) · Vercel Crisp(모노크롬) · Soft Tint(강조색 틴트 버튼·캔버스) · Neo-Brutal(2px 보더 + 하드 섀도, 누르면 섀도가 줄며 이동) · Editorial Paper(세리프·종이), 룩 토큰 미니 프리뷰 카드
+- **마이크로 인터랙션 4종** — Tactile Press(scale + depth) · Sheen Sweep(대각선 빛 반사 `::before` 스윕) · Lift Glow(상승 + 강조색 글로우) · Crisp Border(2px 링 + underline `scaleX`) + `prefers-reduced-motion` 시뮬레이션 토글
+- **컨트롤** — Size SM/MD/LG(34/44/54px) · Radius 슬라이더 0–999(Pill) + 퀵칩 · 강조색 스와치 9종 + HEX + 컬러피커(휘도 기반 잉크 자동 대비) · Leading/Trailing 아이콘 16종(컬러 Google·Apple 포함) · 라벨·보조 문구 편집과 시나리오 문구 복원 · Click 시퀀스 토글
+- **단일 출처 내보내기 3탭** — `buildButtonCSS(S, live)` 하나로 스테이지 라이브 CSS(`#bmStage` 스코프) · CSS(`:root` 변형별 토큰·`.bm-btn`·5개 변형·상태/demo 셀렉터·spinner/split·reduced-motion) · Tailwind(`tailwind.config` 확장 + 유틸리티 `Button.tsx`) · React TSX(`BUTTON_CSS` === CSS 탭 + `Button` + `SequenceDemo`), 복사 + `.css`/`.tailwind.tsx`/`.tsx` 다운로드
+- **내 프리셋** — 이름 붙여 최대 12개 저장·적용·삭제(localStorage), 상태·테마 새로고침 복원, 손상 JSON 클램프
+- `T` 테마 · `1–6` 시나리오 · `R` 로딩 재생 · `C` 코드 복사, 1600px 3열 → 1180px 세로 흐름 → 760px 1열, 외부 요청 0(`file://` 동작), 자동 체크 173/173 통과
+
+```bash
+cd dailyapp/apps/2026-12-24-button-micro-studio
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
