@@ -29,6 +29,7 @@
 | 20 | 2026-12-22 | **[Command Palette & Shortcut Studio](apps/2026-12-22-command-palette-studio/)** | ⌘K 커맨드 팔레트·키보드 단축키 UI를 시나리오 6종으로 만들고 실제로 검색·이동·서브메뉴 실행해 CSS·Tailwind·React TSX로 내보내는 커맨드 팔레트 스튜디오 |
 | 21 | 2026-12-23 | **[Pricing Table & Toggle Studio](apps/2026-12-23-pricing-table-studio/)** | SaaS 요금제 테이블과 월/연간 결제 토글(할인 알약·가격 롤)을 시나리오 6종·룩 6종으로 만들고 비교 매트릭스까지 CSS·Tailwind·React TSX로 내보내는 프라이싱 스튜디오 |
 | 22 | 2026-12-24 | **[Button & Micro-Interaction Studio](apps/2026-12-24-button-micro-studio/)** | 버튼 6상태 매트릭스·4가지 마이크로 인터랙션·6종 룩을 라이브 프리뷰에서 눌러 보고 CSS·Tailwind·React TSX로 내보내는 버튼 & 마이크로 인터랙션 스튜디오 |
+| 23 | 2026-12-25 | **[Form Input & Validation Studio](apps/2026-12-25-form-input-studio/)** | 인풋 6상태 매트릭스와 실시간 유효성 검사 라이브 폼을 시나리오 6종·룩 6종·라벨 스타일 3종·에러 모션 2종으로 다듬어 CSS·Tailwind·React TSX로 내보내는 폼 인풋 & 유효성 검사 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
@@ -417,6 +418,24 @@ open index.html          # 또는 python3 -m http.server 8000
 
 ```bash
 cd dailyapp/apps/2026-12-24-button-micro-studio
+open index.html          # 또는 python3 -m http.server 8000
+```
+
+### Day 23 · Form Input & Validation Studio
+
+[![Form Input & Validation Studio](apps/2026-12-25-form-input-studio/preview.png)](apps/2026-12-25-form-input-studio/)
+
+- **시나리오 6종** (`1`–`6`) — Sign-In Email & Password · Checkout Card & Billing(4-4-4-4 카드 + Luhn·MM / YY·CVC) · Profile Handle & Bio(@링크 미리보기·160자) · Team Invite Emails(최대 5개 쉼표 구분) · 6-Digit OTP Verification(숫자 6자리·도트) · Korean Local KRW/Phone(이름·휴대폰 자동 포맷·`250,000원` 콤마·금액 박스)
+- **인터랙티브 라이브 폼 + 상태 매트릭스** — 직접 입력하면 Default → Focus → Filled → Valid(✓) / Error(메시지)로 전환되고 하단 피드에 기록. Enter 제출 검증(첫 오류로 포커스)·`✓ Fill valid`·`↻ Replay error`(`R`)·Reset. 매트릭스 6칸(Default · Focus · Filled · Valid · Error · Disabled)은 `data-state`/`data-demo` 스냅샷
+- **룩 6종** — Stripe Clean · Linear Midnight · Vercel Crisp · Soft Tint · Neo-Brutal(2px 보더 + 하드 섀도) · Editorial Paper(세리프), 미니 인풋 프리뷰 카드
+- **라벨 스타일 3종** — Top Label · Floating Label(`:has()`로 보더 위로 부상) · Inset Label(보더 안쪽 캡션) · **에러 모션 2종** — Error Shake(`@keyframes fi-shake`) · Smooth Expand(`@keyframes fi-expand`) + `prefers-reduced-motion` 시뮬레이션
+- **컨트롤** — Size SM/MD/LG(38/46/54px) · Radius 0–999(Pill) · Border 1–3px · 강조색 스와치 9 + HEX + 컬러피커 · 대표 필드 Label/Placeholder/Helper/Error 문구 편집·복원 · 토글 6종(Helper text · Character counter · Password reveal · Strength meter · Required asterisk · Leading icon)
+- **단일 출처 내보내기 3탭** — `buildInputCSS(S, live)` 하나로 스테이지 라이브 CSS(`#fiStage` 스코프, 스코프만 걷으면 CSS 탭과 동일) · CSS · Tailwind(`tailwind.config` 확장 + 유틸리티 `FormField.tsx`) · React TSX(`INPUT_CSS` === CSS 탭 + `formatValue`/`validateValue`/`FormField`/`ValidationForm`), 복사 + `.css`/`.tailwind.tsx`/`.tsx` 다운로드
+- **내 프리셋** — 이름 붙여 최대 12개 저장·적용·삭제(localStorage), 상태·테마 새로고침 복원, 손상 JSON 클램프
+- `T` 테마 · `1–6` 시나리오 · `R` 에러 재생 · `C` 복사, 1600px 3열 → 1180px 세로 흐름 → 760px 1열, 외부 요청 0(`file://` 동작), 자동 체크 235/235 통과
+
+```bash
+cd dailyapp/apps/2026-12-25-form-input-studio
 open index.html          # 또는 python3 -m http.server 8000
 ```
 
