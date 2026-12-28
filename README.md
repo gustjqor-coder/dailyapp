@@ -30,6 +30,10 @@
 | 21 | 2026-12-23 | **[Pricing Table & Toggle Studio](apps/2026-12-23-pricing-table-studio/)** | SaaS 요금제 테이블과 월/연간 결제 토글(할인 알약·가격 롤)을 시나리오 6종·룩 6종으로 만들고 비교 매트릭스까지 CSS·Tailwind·React TSX로 내보내는 프라이싱 스튜디오 |
 | 22 | 2026-12-24 | **[Button & Micro-Interaction Studio](apps/2026-12-24-button-micro-studio/)** | 버튼 6상태 매트릭스·4가지 마이크로 인터랙션·6종 룩을 라이브 프리뷰에서 눌러 보고 CSS·Tailwind·React TSX로 내보내는 버튼 & 마이크로 인터랙션 스튜디오 |
 | 23 | 2026-12-25 | **[Form Input & Validation Studio](apps/2026-12-25-form-input-studio/)** | 인풋 6상태 매트릭스와 실시간 유효성 검사 라이브 폼을 시나리오 6종·룩 6종·라벨 스타일 3종·에러 모션 2종으로 다듬어 CSS·Tailwind·React TSX로 내보내는 폼 인풋 & 유효성 검사 스튜디오 |
+| 24 | 2026-12-26 | **[Tab & Segmented Control Studio](apps/2026-12-26-tab-segmented-studio/)** | 탭 바·세그멘티드 컨트롤과 슬라이딩 인디케이터 4종을 시나리오 6종·룩 6종·모션 3종으로 조율해 ARIA 키보드 내비게이션과 함께 CSS·Tailwind·React TSX로 내보내는 탭 & 세그멘티드 스튜디오 |
+| 25 | 2026-12-27 | **[Accordion & FAQ Studio](apps/2026-12-27-accordion-faq-studio/)** | 아코디언·FAQ·디스클로저를 아이콘 4종·모션 3종·단일/다중 열림으로 다듬어 ARIA 키보드 내비게이션과 함께 CSS·Tailwind·React TSX로 내보내는 아코디언 & FAQ 스튜디오 |
+| 26 | 2026-12-28 | **[Modal & Drawer Studio](apps/2026-12-28-modal-drawer-studio/)** | 모달·드로어·바텀시트를 배치 4종·백드롭 딤/블러·포커스 트랩과 함께 시나리오 6종·룩 6종·모션 3종으로 만들고 CSS·Tailwind·React TSX로 내보내는 모달 & 드로어 스튜디오 |
+| 27 | 2026-12-29 | **[Tooltip & Popover Studio](apps/2026-12-29-tooltip-popover-studio/)** | 툴팁·팝오버·호버카드를 면 4종·정렬 3종·Hover/Click/Focus 트리거·딜레이·룩 6종·시나리오 6종·모션 3종으로 띄워 보고 CSS·Tailwind·React TSX로 내보내는 툴팁 & 팝오버 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
