@@ -34,6 +34,7 @@
 | 25 | 2026-12-27 | **[Accordion & FAQ Studio](apps/2026-12-27-accordion-faq-studio/)** | 아코디언·FAQ·디스클로저를 아이콘 4종·모션 3종·단일/다중 열림으로 다듬어 ARIA 키보드 내비게이션과 함께 CSS·Tailwind·React TSX로 내보내는 아코디언 & FAQ 스튜디오 |
 | 26 | 2026-12-28 | **[Modal & Drawer Studio](apps/2026-12-28-modal-drawer-studio/)** | 모달·드로어·바텀시트를 배치 4종·백드롭 딤/블러·포커스 트랩과 함께 시나리오 6종·룩 6종·모션 3종으로 만들고 CSS·Tailwind·React TSX로 내보내는 모달 & 드로어 스튜디오 |
 | 27 | 2026-12-29 | **[Tooltip & Popover Studio](apps/2026-12-29-tooltip-popover-studio/)** | 툴팁·팝오버·호버카드를 면 4종·정렬 3종·Hover/Click/Focus 트리거·딜레이·룩 6종·시나리오 6종·모션 3종으로 띄워 보고 CSS·Tailwind·React TSX로 내보내는 툴팁 & 팝오버 스튜디오 |
+| 28 | 2026-12-30 | **[Stepper & Wizard Studio](apps/2026-12-30-stepper-wizard-studio/)** | 멀티스텝 위저드·프로그레스 스텝퍼를 레이아웃 4종(Horizontal Top·Compact·Vertical Left·Segmented Bar)·시나리오 6종·룩 6종·모션 3종·마커 3종으로 조율해 ARIA·키보드·잠금 단계와 함께 CSS·Tailwind·React TSX로 내보내는 스텝퍼 & 위저드 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
