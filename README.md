@@ -35,6 +35,7 @@
 | 26 | 2026-12-28 | **[Modal & Drawer Studio](apps/2026-12-28-modal-drawer-studio/)** | 모달·드로어·바텀시트를 배치 4종·백드롭 딤/블러·포커스 트랩과 함께 시나리오 6종·룩 6종·모션 3종으로 만들고 CSS·Tailwind·React TSX로 내보내는 모달 & 드로어 스튜디오 |
 | 27 | 2026-12-29 | **[Tooltip & Popover Studio](apps/2026-12-29-tooltip-popover-studio/)** | 툴팁·팝오버·호버카드를 면 4종·정렬 3종·Hover/Click/Focus 트리거·딜레이·룩 6종·시나리오 6종·모션 3종으로 띄워 보고 CSS·Tailwind·React TSX로 내보내는 툴팁 & 팝오버 스튜디오 |
 | 28 | 2026-12-30 | **[Stepper & Wizard Studio](apps/2026-12-30-stepper-wizard-studio/)** | 멀티스텝 위저드·프로그레스 스텝퍼를 레이아웃 4종(Horizontal Top·Compact·Vertical Left·Segmented Bar)·시나리오 6종·룩 6종·모션 3종·마커 3종으로 조율해 ARIA·키보드·잠금 단계와 함께 CSS·Tailwind·React TSX로 내보내는 스텝퍼 & 위저드 스튜디오 |
+| 29 | 2026-12-31 | **[File Dropzone Studio](apps/2026-12-31-file-dropzone-studio/)** | 파일 업로드·드래그앤드롭 드롭존과 업로드 큐를 레이아웃 4종(Dashed Card·Compact Inline Bar·Split Queue·Minimal Text Link)·시나리오 6종(문서·이미지 갤러리·아바타·CSV·미디어 큐·Korean Local 연말정산 서류 제출)·룩 6종·상태 5종·모션 3종으로 조율하고 실제 로컬 파일 드롭까지 시험해 CSS·Tailwind·React TSX로 내보내는 드롭존 스튜디오 |
 
 ### Day 01 · Swatch & Contrast Lab
 
